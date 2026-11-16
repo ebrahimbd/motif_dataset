@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motif-dataset"
+version = "0.1.0"
+description = "Tools for reading the MOTIF motion capture dataset"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pyarrow",
+    "viser>=1.1,<2",
+    "torch>=2.4",
+    "scipy",
+    "smplx>=0.1.28,<0.2",
+]
+
+[project.optional-dependencies]
+t2m = [
+    "huggingface_hub",
+    "clip @ git+https://github.com/openai/CLIP.git@dcba3cb2e2827b402d2701e7e1c7d9fed8a20ef1",
+]
+# Compatibility with earlier viewer commands.
+view = []
+
+[project.scripts]
+motif-inspect = "motif.cli:main"
+motif-fetch-humanml3d = "motif.text_to_motion.data:fetch_main"
+motif-prepare = "motif.text_to_motion.data:prepare_main"
+motif-train = "motif.text_to_motion.train:main"
+motif-generate = "motif.text_to_motion.generate:main"
+motif-view = "motif.text_to_motion.viewer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"motif.text_to_motion._vendor.t2mgpt" = ["LICENSE"]
+"motif.text_to_motion._vendor.humanml3d" = ["LICENSE"]
