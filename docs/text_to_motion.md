@@ -1,7 +1,8 @@
 # Text-to-motion training
 
-Extract the metadata, captions, and SMPL-X ZIPs as described in the
-[README](../README.md#dataset-files). Set `HUMANML3D_ROOT` to a local HumanML3D
+Follow the [environment setup](../README.md#environment-setup) for text-to-motion
+and extract the metadata, captions, and SMPL-X ZIPs as described in
+[Dataset files](../README.md#dataset-files). Set `HUMANML3D_ROOT` to a local HumanML3D
 feature directory containing split lists, motion vectors, captions, and the
 reference skeleton clip. Set `T2M_STATS` to a directory containing the shared
 `mean.npy` and `std.npy` used by the experiment.
@@ -64,16 +65,14 @@ uv run --extra t2m motif-generate --weights-dir weights --model both \
 Both GPTs use the same prompt, seed, and VQ-VAE. They generate 22 body joints at
 20 Hz. Hands and face stay neutral in the preview.
 
-To view the bundled example interactively, put the
-[neutral SMPL-X model](https://smpl-x.is.tue.mpg.de/) at
-`models/smplx/SMPLX_NEUTRAL.npz`. Run the viewer from the repository root
-and open the URL it prints:
+After placing the SMPL-X model as described in [Environment setup](../README.md#environment-setup),
+run the viewer from the repository root and open the URL it prints.
 
 ```sh
 uv run motif-view examples/turning_kick
 ```
 
-With FFmpeg and OpenGL available, render the bundled motion to an MP4 and GIF:
+To export the bundled motion as an MP4 and GIF, run the offline renderer.
 
 ```sh
 uv run --extra render motif-render examples/turning_kick --gif

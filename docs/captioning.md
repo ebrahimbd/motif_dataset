@@ -1,10 +1,10 @@
 # Caption generation
 
-Extract the metadata, captions, and SMPL-X ZIPs into the same directory as
-described in the [README](../README.md#dataset-files). Use the neutral SMPL-X NPZ
-from [SMPL-X](https://smpl-x.is.tue.mpg.de/). On headless Linux the renderer uses
-EGL. The chosen split's captions Parquet supplies the segment IDs and 30 Hz
-frame ranges. The existing caption text is unused during generation.
+Follow the [environment setup](../README.md#environment-setup) for caption
+generation and extract the metadata, captions, and SMPL-X ZIPs as described in
+[Dataset files](../README.md#dataset-files). The chosen split's captions Parquet
+supplies the segment IDs and 30 Hz frame ranges. The existing caption text is
+unused during generation.
 
 Start by rendering and measuring one segment locally.
 
