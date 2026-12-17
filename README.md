@@ -58,8 +58,8 @@ uv run motif-inspect --data-root data/MOTIF --split test --motion-id 00021
 
 ## Paper code
 
-1. **BVH to SMPL-X.** Convert captured skeleton motion to SMPL-X. [Reserved folder](pipelines/bvh_to_smplx/)
-2. **Robot retargeting.** Transfer SMPL-X motion to the Unitree G1. [Reserved folder](pipelines/retarget/)
-3. **Caption generation.** Generate short, detailed, and plain captions from motion renders. [Captioning guide](docs/captioning.md)
-4. **Text-to-motion training.** Prepare training features, train the models, and generate motion from text. [Training guide](docs/text_to_motion.md)
-5. **Motion tracker training.** Train a humanoid policy to follow reference motions. [Reserved folder](pipelines/tracking/)
+1. [BVH to SMPL-X](pipelines/bvh_to_smplx/). Convert captured skeleton motion to SMPL-X.
+2. [Robot retargeting](pipelines/retarget/). Transfer SMPL-X motion to the Unitree G1.
+3. [Caption generation](docs/captioning.md). Generate short, detailed, and plain captions from motion renders.
+4. [Text-to-motion training](docs/text_to_motion.md). Prepare training features, train the models, and generate motion from text.
+5. [Motion tracker training](pipelines/tracking/). Train a humanoid policy to follow reference motions.
