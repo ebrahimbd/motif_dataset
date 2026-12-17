@@ -7,7 +7,7 @@ from .dataset import SPLITS, MotifDataset
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-root", required=True, help="Directory containing motion_index.parquet")
+    parser.add_argument("--data-root", required=True, help="Directory containing the extracted motions.parquet")
     parser.add_argument("--split", choices=SPLITS, default="test")
     parser.add_argument("--motion-id", help="Five-character ID. Defaults to the split's first motion.")
     args = parser.parse_args()
@@ -25,10 +25,13 @@ def main() -> None:
         parser.error(str(error))
 
     print(f"Motion {motion_id}, segment {segment['segment_id']}")
-    print(f"BVH frames [{segment['start_frame']}, {segment['end_frame']}) at {motion['bvh_fps']} Hz")
+    if "start_frame" in segment:
+        print(f"BVH frames [{segment['start_frame']}, {segment['end_frame']}) at {motion['bvh_fps']} Hz")
+    else:
+        print(f"SMPL-X frames [{segment['start']}, {segment['end']}) at {motion['smplx_fps']} Hz")
     print(f"SMPL-X joints: {joints.shape} at {motion['smplx_fps']} Hz")
-    for caption in segment["captions"]:
-        print(caption["text"])
+    for caption in dataset.caption_texts(segment):
+        print(caption)
 
 
 if __name__ == "__main__":

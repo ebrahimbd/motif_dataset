@@ -114,6 +114,8 @@ def prepare_motif(data_root, out, skeleton, limit=None):
                 fps = dataset.motion(mid)["smplx_fps"]
                 for segment in segments:
                     sid = segment["segment_id"]
+                    if not re.fullmatch(r"[A-Za-z0-9_-]+", sid):
+                        raise ValueError(f"Invalid segment ID {sid!r}")
                     frames = dataset.smplx_frame_slice(mid, segment)
                     positions = resample(joints[frames], fps) @ TO_YUP
                     for mirror, samples in ((False, positions), (True, motion.swap_left_right(positions))):
@@ -122,8 +124,8 @@ def prepare_motif(data_root, out, skeleton, limit=None):
                         if not np.isfinite(features).all():
                             raise ValueError(f"Non-finite features for {name}")
                         np.save(target / "new_joint_vecs" / f"{name}.npy", features, allow_pickle=False)
-                        lines = [training_caption(c["text"], sid, i, split == "train", mirror)
-                                 for i, c in enumerate(segment["captions"])]
+                        lines = [training_caption(text, sid, i, split == "train", mirror)
+                                 for i, text in enumerate(dataset.caption_texts(segment))]
                         (target / "texts" / f"{name}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
                         ids.append(name)
             (target / SPLIT_FILES[split]).write_text("\n".join(ids) + "\n", encoding="utf-8")

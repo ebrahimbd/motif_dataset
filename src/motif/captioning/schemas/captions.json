@@ -1,0 +1,40 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "situation": {
+   "type": "string",
+   "description": "one sentence: what the person is most likely doing and why"
+  },
+  "captions": {
+   "type": "array",
+   "description": "exactly 3: [short caption, longer caption, plain movement caption]",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "body_text": {
+      "type": "string",
+      "description": "the caption without the hand part: posture, body and arm movement, support"
+     },
+     "hand_text": {
+      "type": "string",
+      "description": "hand shape or gesture only, a standalone 'with ...'/'while ...' phrase with the side; empty if no hand is salient"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "body_text",
+     "hand_text",
+     "text"
+    ]
+   }
+  }
+ },
+ "required": [
+  "situation",
+  "captions"
+ ]
+}

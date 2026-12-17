@@ -1,0 +1,170 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "phases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "images": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "[first, last] image index"
+     },
+     "body": {
+      "type": "string"
+     },
+     "support": {
+      "type": "string",
+      "description": "what holds the body up in this phase, a few words"
+     },
+     "locomotion": {
+      "type": "string"
+     },
+     "left_hand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "shape": {
+        "type": "string",
+        "enum": [
+         "Closed_Fist",
+         "Open_Palm",
+         "Victory",
+         "Point",
+         "Thumb_Up",
+         "Thumb_Down",
+         "none"
+        ]
+       },
+       "point_direction": {
+        "type": "string",
+        "enum": [
+         "up",
+         "forward",
+         "down",
+         "side",
+         "none"
+        ],
+        "description": "only for Point, else none"
+       },
+       "shape_desc": {
+        "type": "string"
+       },
+       "activity": {
+        "type": "string",
+        "enum": [
+         "still",
+         "slight",
+         "active"
+        ]
+       },
+       "motion_desc": {
+        "type": "string"
+       },
+       "salient": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "shape",
+       "point_direction",
+       "shape_desc",
+       "activity",
+       "motion_desc",
+       "salient"
+      ]
+     },
+     "right_hand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "shape": {
+        "type": "string",
+        "enum": [
+         "Closed_Fist",
+         "Open_Palm",
+         "Victory",
+         "Point",
+         "Thumb_Up",
+         "Thumb_Down",
+         "none"
+        ]
+       },
+       "point_direction": {
+        "type": "string",
+        "enum": [
+         "up",
+         "forward",
+         "down",
+         "side",
+         "none"
+        ],
+        "description": "only for Point, else none"
+       },
+       "shape_desc": {
+        "type": "string"
+       },
+       "activity": {
+        "type": "string",
+        "enum": [
+         "still",
+         "slight",
+         "active"
+        ]
+       },
+       "motion_desc": {
+        "type": "string"
+       },
+       "salient": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "shape",
+       "point_direction",
+       "shape_desc",
+       "activity",
+       "motion_desc",
+       "salient"
+      ]
+     }
+    },
+    "required": [
+     "images",
+     "body",
+     "support",
+     "locomotion",
+     "left_hand",
+     "right_hand"
+    ]
+   }
+  },
+  "overall": {
+   "type": "string"
+  },
+  "name_relation": {
+   "type": "string",
+   "enum": [
+    "consistent",
+    "partly",
+    "title",
+    "unrelated",
+    "uninformative"
+   ]
+  },
+  "name_note": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "phases",
+  "overall",
+  "name_relation",
+  "name_note"
+ ]
+}

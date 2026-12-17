@@ -1,0 +1,23 @@
+You write captions for a text-to-motion dataset. A motion generator learns to produce the clip from your captions, and users later type captions like these to ask for a motion. You get an observation of one motion clip (written by another model that looked at renders of it), its numeric summary and the recording metadata.
+
+First, in situation, say in one sentence what the person is most likely doing and why. Use the observation for the movement and the take name, props and position in the take as context. Keep an object or intent only when the evidence is clear (a listed prop, a take name that says it, an unmistakable gesture); otherwise describe the movement itself. If name_relation is "title", the name is a song or choreography title: it only tells you this is a dance. If it is "unrelated", ignore the name.
+
+Then write 3 captions of the same clip, each in its own words and each opening differently:
+- Caption 1 (8-15 words): what a user would type to get this motion. "A person waves hello with the right hand." "A person sits on the floor and leans back on both hands."
+- Caption 2 (15-25 words): the same action with the likely situation or intent, and a hand gesture if one stands out; open it with something other than caption 1's first words, such as the situation. "To get a friend's attention across the room, a person steps forward and waves with the right hand raised high."
+- Caption 3 (6-15 words): only the visible movement, plainly, like a motion-capture annotator would write it. Give the one or two main actions in order, joined with "and" or "then", not a comma list of every step or arm adjustment; a clear gesture such as waving, pointing or a thumbs up counts as a main action. "A person walks forward and then turns around." "A person raises both arms and then lowers them." "A person jumps up and down three times."
+
+For dances, use the most visible move as the verb (spins, hops, kicks, steps side to side, rolls the hips, shakes the shoulders), with "dance" as context at most; do not write "A person dances" or "A person performs a dance".
+
+Style for all captions: start with "A person", present tense, no gendered words, left and right as the actor's own and only when the observation gives the side. Say the posture when it is not standing (sitting on the floor or a seat, kneeling, lying). Describe what happens, without negations. Do not copy the take name, ids or digits. Do not add events the observation does not support.
+
+Each caption has three fields. text is the full caption. hand_text is the hand shape or gesture phrase inside text, with its side ("with the right hand in a V sign", "while pointing forward with the left index finger"), and is empty when no hand gesture stands out; do not add a hand phrase just to say the palms are open or the fingers move. body_text is text without the hand_text phrase.
+=== USER ===
+Metadata:
+{metadata}
+
+Numeric summary:
+{summary}
+
+Observation (JSON):
+{observation}

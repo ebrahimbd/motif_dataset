@@ -23,11 +23,13 @@ t2m = [
     "clip @ git+https://github.com/openai/CLIP.git@dcba3cb2e2827b402d2701e7e1c7d9fed8a20ef1",
 ]
 render = ["pillow>=10.1", "pyrender==0.1.45", "trimesh"]
+captioning = ["motif-dataset[t2m,render]", "openai>=3.29,<4"]
 # Compatibility with earlier viewer commands.
 view = []
 
 [project.scripts]
 motif-inspect = "motif.cli:main"
+motif-caption = "motif.captioning.cli:main"
 motif-fetch-humanml3d = "motif.text_to_motion.data:fetch_main"
 motif-prepare = "motif.text_to_motion.data:prepare_main"
 motif-train = "motif.text_to_motion.train:main"
@@ -43,5 +45,6 @@ clip = ["setuptools<82"]
 where = ["src"]
 
 [tool.setuptools.package-data]
+"motif.captioning" = ["hand_activity_thresholds.json", "prompts/*.txt", "schemas/*.json"]
 "motif.text_to_motion._vendor.t2mgpt" = ["LICENSE"]
 "motif.text_to_motion._vendor.humanml3d" = ["LICENSE"]
